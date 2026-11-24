@@ -375,3 +375,13 @@ pre.code { background: var(--code-bg); padding: 14px 16px; border-radius: 4px; o
 
 /* CV links stay hidden until cv/Xinrui_Song_CV.pdf answers a HEAD request (see site.js) */
 .cv-link[hidden] { display: none; }
+
+/* Story block (v8.11): problem, surprise, explanation, recommendation as four ruled rows. No cards. */
+.story { margin-top: 48px; border-top: 1px solid var(--line); }
+.story-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.story-row p { max-width: 44em; }
+@media (min-width: 760px) { .story-row { grid-template-columns: 200px minmax(0, 1fr); gap: 24px; padding: 22px 0; } }
+/* Core figure: the claim is the title, the chart is the evidence */
+.figure.core .claim { max-width: 26em; margin-bottom: 20px; }
+.figure.core img { background: #fff; }
+

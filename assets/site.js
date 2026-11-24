@@ -6,7 +6,7 @@
   const PROJECTS = [
     { id: 'olist-delivery-promises', year: '2026', type: 'Independent research', role: 'Research question, quantile derivation, pre-registered design, evaluation',
       question: 'How many days should an online shop promise for delivery, and does a better forecast let it promise fewer?',
-      evidence: 'In historical replay on 12,045 Brazilian orders, promising the 90% quantile of delivery time instead of the mean raised on-time arrival from 65.5% to 91.4%, in exchange for more spare days on orders that arrive early.',
+      evidence: 'In historical replay on 19,950 Brazilian orders, the model with 6.5% lower forecast loss promised 1.22 more days. It had reached 97.1% coverage against 96.2%, so the two were never at the same reliability, and neither model displaced the simple per-state rule.',
       roleShort: 'My project from question to write-up: the quantile derivation, the pre-registration, three candidate policies (a per-state quantile rule, linear quantile regression and gradient boosting) with conformal-style calibration, a logistic late-risk ranker, and the code with its 362 tests. AI tools helped refine parts of the code.',
       summary: 'Under a 9:1 late-to-early cost ratio, promising the 90% quantile of delivery time instead of the mean cut expected loss by 34% and raised on-time coverage from 65.5% to 91.4% on 12,045 orders. A pre-registered comparison then tests whether a lower-loss model promises fewer days.',
       tools: 'Python, pandas, scikit-learn, DuckDB' },
@@ -208,6 +208,20 @@
     }
     return shot;
   }
+  /* Story block: the page's argument in four ruled rows (problem, surprise, explanation, recommendation).
+     DETAILS[id].story = [[label, html], ...]. When present it replaces the opening tagline. */
+  function story(d) {
+    if (!d.story) return '';
+    return `<div class="story" aria-label="The project in four steps">${d.story.map(r =>
+      `<div class="story-row"><span class="meta">${esc(r[0])}</span><p>${r[1]}</p></div>`).join('')}</div>`;
+  }
+  /* Core figure: the one chart that carries the finding, with the claim as its title.
+     DETAILS[id].coreFigure = { src, size: [w, h], claim, alt, caption }. It comes before the dashboard screenshot. */
+  function coreFigure(d) {
+    const f = d.coreFigure; if (!f) return '';
+    const size = f.size ? ` width="${f.size[0]}" height="${f.size[1]}"` : '';
+    return `<figure class="figure core"><p class="t2 claim">${esc(f.claim)}</p><img src="${esc(f.src)}" alt="${esc(f.alt || '')}"${size} loading="lazy"><figcaption>${f.caption || ''}</figcaption></figure>`;
+  }
   const chev = dir => dir === 'prev'
     ? '<svg viewBox="0 0 22 44" aria-hidden="true"><path d="M16 4 L5 22 L16 40"/></svg>'
     : '<svg viewBox="0 0 22 44" aria-hidden="true"><path d="M6 4 L17 22 L6 40"/></svg>';
@@ -238,11 +252,12 @@
             </aside>
             <div class="text">
               ${p.roleShort ? `<div class="mypart"><span class="meta">My part</span><p>${esc(p.roleShort)}</p></div>` : ''}
-              <p class="tagline">${d.tagline}</p>
+              ${d.story ? '' : `<p class="tagline">${d.tagline}</p>`}
               ${p.note ? `<p class="private">${esc(p.note)}</p>` : ''}
             </div>
           </div>
-          <div class="exhibit">${figure(id, d)}</div>
+          ${story(d)}
+          <div class="exhibit">${coreFigure(d)}${figure(id, d)}</div>
           ${specSheet(id, d, p)}
           <div class="read">
             <aside class="lead toc-only">

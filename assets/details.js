@@ -60,6 +60,18 @@ const DETAILS = {
     subtitle: 'When is a matched comparison still unequal?',
     headline: 'How many days should a shop promise, and does a better forecast promise fewer?',
     tagline: 'A promised delivery date trades late arrivals against spare days. I derived the loss-minimising whole-day promise as a quantile of delivery time (the number of days within which a set share of orders arrives), the same object as a value-at-risk threshold, calibrated it so the promised coverage holds, and tested under a pre-registered design (the comparison written down before any scoring) whether a model with lower forecast loss promises fewer days at the same reliability. On public Olist orders from Brazil it does not, and the study shows why.',
+    story: [
+      ['The problem', 'A delivery promise is a bet. Promise too few days and orders arrive late; promise too many and the shop quotes a wait it does not need. On 12,045 past orders, promising the average delivery time kept the promise <strong>65.5%</strong> of the time. Promising the 90% quantile kept it <strong>91.4%</strong> of the time.'],
+      ['The surprise', 'I expected a better forecast to shorten the promise. Gradient boosting forecast delivery time with <strong>6.5% lower loss</strong> than a linear model, and its frozen policy promised <strong>1.22 more days</strong>.'],
+      ['The explanation', 'The two policies were never at the same reliability. Gradient boosting kept <strong>97.1%</strong> of its promises and the linear model <strong>96.2%</strong>. I split the 1.22 days into +0.90 from prediction, +0.31 from calibration and about zero from rounding. On a diagnostic curve at equal coverage the order reverses: gradient boosting is 0.6 to 0.7 days shorter. That curve uses the evaluation outcomes, so it describes the gap and cannot be deployed.'],
+      ['The recommendation', 'Keep the simple rule. Under the replacement standard I registered before scoring, neither model displaced the per-state quantile rule, which in historical replay already promises <strong>3.0 days fewer</strong> than Olist\u2019s own estimate (21.4 against 24.4). Before reading any gap in days, put the policies at the same coverage. One evaluation period supports this; a new period is the next test.'],
+    ],
+    coreFigure: {
+      src: 'images/olist-days-vs-coverage.png', size: [1344, 776],
+      claim: 'The lower-loss model promised more days because it landed at higher coverage.',
+      alt: 'Mean promised days against coverage on the evaluation orders. The frozen gradient-boosting policy sits to the right of and above the frozen linear policy, while its dashed diagnostic curve lies below the linear curve at every coverage level.',
+      caption: 'Each square is a policy calibrated on October to December 2017 orders (C), frozen, and scored once on 19,950 orders from April to July 2018 (E). Read across at equal coverage and the blue gradient-boosting curve promises fewer days; read the squares and it promises more, because its frozen policy sits further right. The dashed curves use the evaluation outcomes and are diagnostic only.',
+    },
     chips: ['Python', 'pandas', 'scikit-learn', 'DuckDB', 'Quantile regression', 'Conformal calibration', 'pytest'],
     screenshot: 'images/olist-delivery-diagnostics.jpg',
     screenshotSize: [1280, 800],
@@ -93,8 +105,8 @@ const DETAILS = {
         'Every calibrated policy over-covered the evaluation period, 96% to 97% for a 90% target. Changing delivery times, the cohort filter on Olist’s estimated date and order mix could each explain it; this study does not separate them. There is one evaluation period, so I have not tested whether rounding down or recalibration holds up in a new one, and the results cover delivered single-seller orders only. The risk ranking says which orders to look at first; measuring prevented delays would take an intervention study.'
       ],
       [
-        '06 · Reflection',
-        'Lower loss did not buy a shorter promise. The gap came from how the calibration shift carried from one period to the next, and no loss metric on the training period could have shown it. Three habits came out of this: compare policies at matched reliability, register the comparison before scoring, and write the rounding rule down as a proof.'
+        '06 · What I would do with this',
+        'Keep the per-state quantile rule. Neither model earned replacement under the standard I registered before scoring: against the retained rule, the linear model promised 2.15 more days and gradient boosting 3.37 more, each at higher coverage than the 90% target asked for. In historical replay the rule already promises 3.0 days fewer than Olist\u2019s own estimate. Two changes are worth testing on a new period: round the calibrated bound down, which saved a day here with no loss of coverage, and recalibrate so that a 90% target stops landing at 96% to 97%. Until a fresh period confirms them, both stay proposals. Three habits came out of this project: compare policies at matched reliability, register the comparison before scoring, and write the rounding rule down as a proof.'
       ]
     ],
   },

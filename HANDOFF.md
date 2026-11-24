@@ -1,4 +1,4 @@
-# HANDOFF — Xinrui Song application site (data-science version, v8.10, 2026-11-12)
+# HANDOFF — Xinrui Song application site (data-science version, v8.11, 2026-11-24)
 
 Read this before changing anything. Static site, no build step, no dependencies. Then read `docs/SKILL-minimal-portfolio-design.md` for the design system behind it.
 
@@ -137,4 +137,14 @@ Written for an admissions reader who is not a specialist. Home row: title → pl
 ## 13. No side column on project pages (2026-11-07)
 
 The lead/text split from v8.4 is gone: project pages read top to bottom in one column at the full wrap, like About. The contents list is a single ruled line above the sections. Keep it that way; the owner asked for no sidebars on project pages.
+
+## 14. Four-step story block (v8.11, Olist only so far)
+
+A project page may carry `story` and `coreFigure` in `DETAILS` (see `docs/VERSION-HISTORY.md`, v8.11). The order on such a page is: question, My part, the four story rows, the core figure with its claim as title, the dashboard screenshot, the spec sheet, then the sections as evidence. Rules for filling them in:
+
+- The four rows are The problem, The surprise, The explanation, The recommendation. One to three sentences each, numbers in `<strong>`, every number already verified elsewhere on the page or in the project's own records.
+- The recommendation states its scope (historical replay, one period, country-level data) in the same row. It never replaces the "What the analysis cannot show" section, which stays.
+- The core figure is one chart that makes the claim, taken from the project's own outputs. The dashboard screenshot stays below it as the way in to the live thing.
+- The home row's "One result to remember" should be the surprise, with its scope.
+- Not yet done for Malaria, SPY/IEF, Poker and the Futures page. Candidates: Malaria `fig3_two_primary_estimates.png` (delivery package, `portfolio/figures/`), SPY's existing data figure, Poker's convergence chart.
 
