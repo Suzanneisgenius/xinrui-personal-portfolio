@@ -6,31 +6,38 @@
   const PROJECTS = [
     { id: 'olist-delivery-promises', year: '2026', type: 'Independent research', role: 'Research question, quantile derivation, pre-registered design, evaluation',
       question: 'How many days should an online shop promise for delivery, and does a better forecast let it promise fewer?',
-      evidence: 'In historical replay on 19,950 Brazilian orders, the model with 6.5% lower forecast loss promised 1.22 more days. It had reached 97.1% coverage against 96.2%, so the two were never at the same reliability, and neither model displaced the simple per-state rule.',
+      evidence: 'On 19,950 past Brazilian orders, the model with 6.5% lower forecast loss promised 1.22 more days, at 97.1% coverage against 96.2%.',
+      thumb: 'images/olist-days-vs-coverage.png',
+      thumbFit: 'contain',
       roleShort: 'My project from question to write-up: the quantile derivation, the pre-registration, three candidate policies (a per-state quantile rule, linear quantile regression and gradient boosting) with conformal-style calibration, a logistic late-risk ranker, and the code with its 362 tests. AI tools helped refine parts of the code.',
       summary: 'Under a 9:1 late-to-early cost ratio, promising the 90% quantile of delivery time instead of the mean cut expected loss by 34% and raised on-time coverage from 65.5% to 91.4% on 12,045 orders. A pre-registered comparison then tests whether a lower-loss model promises fewer days.',
       tools: 'Python, pandas, scikit-learn, DuckDB' },
-    { id: 'health-dashboard', year: '2025–26', type: 'Course project, reanalysed', role: 'Introduction, narrative and map in the original; specifications and review in the reanalysis',
+    { id: 'health-dashboard', year: '2025–26', type: 'Course project, reanalysed', role: 'Original introduction, narrative and map; specifications and review for the 2026 reanalysis',
       question: 'Who uses malaria bed nets, and can country-level data show whether they save children’s lives?',
-      evidence: 'Across 63 countries, the adjusted estimate is a −0.43% mortality difference per 10-point rise in children’s net use, with a 95% interval from −7.1% to +6.7%. The interval includes zero, and I say so rather than round it to a finding.',
+      evidence: 'Across 63 countries, the adjusted mortality difference is −0.43% per 10-point rise in children’s net use; the 95% interval, −7.1% to +6.7%, includes zero.',
+      thumb: 'images/malaria-overview-v3_8_4.jpg',
       roleShort: 'Three-person course project in 2025: I wrote the introduction and the narrative and built the world map. For the 2026 reanalysis I wrote the specifications and the review notes.',
       summary: 'Who uses insecticide-treated nets, what country-level mortality data can and cannot show, and whether net use improves prediction. 63 countries, 159 DHS surveys.',
       tools: 'Python, statsmodels, scikit-learn' },
     { id: 'spy-ief-research-atlas', year: '2024–26', type: 'Course study, extended', role: 'Co-author of the 2024 study; research questions and review for the extension',
       question: 'When stocks fall hardest, do government bonds still cushion the fall?',
-      evidence: 'Over 2002–2026, the bond fund IEF rose on 236 of 304 of SPY’s worst 5% days; in 2022–23 it rose on 10 of 25. Historical returns, not a forecast.',
+      evidence: 'On SPY’s worst 5% of days, the bond fund IEF rose on 236 of 304 over 2002–2026, and on 10 of 25 in 2022–23. Historical returns, not a forecast.',
+      thumb: 'images/spy-ief-atlas.jpg',
       roleShort: 'Co-authored the 2024 course study with Zun Cao: the analysis, the written findings and the original seven-tab Dash app. For the 2026 extension I set the research questions and reviewed the implementation, with AI coding assistance.',
       summary: 'When does stock–bond diversification weaken? 6,082 aligned SPY/IEF daily returns, rolling correlations with uncertainty, and a seven-page interactive atlas.',
       tools: 'Python, JavaScript, Plotly' },
     { id: 'bankroll-risk', year: '2025–26', type: 'Independent study', role: 'Numerical validation, uncertainty propagation, Python/web comparison',
       question: 'How far can you trust a risk number that comes out of a simulation?',
-      evidence: 'Checking for ruin between checkpoints raised the estimated risk on all 40 seeds, by 0.355 points on average, to 7.12% against the exact 7.17%. The more complete method gives the higher number, and the higher number is the right one.',
+      evidence: 'Checking for ruin between checkpoints raised the estimated risk on all 40 seeds, to 7.12% on average against the exact 7.17%.',
+      thumb: 'images/poker-risk-lab-app.jpg',
       roleShort: 'Independent study with AI-assisted coding. I own the numerical validation, the uncertainty propagation and the comparison between the Python research engine and the web app.',
       summary: 'How far a headline ruin probability moves once barrier resolution, Monte Carlo error, parameter uncertainty and model misspecification are each stress-tested.',
       tools: 'Python, NumPy, SciPy, Node' },
-    { id: 'quant-platform', year: '2026', type: 'Internship research', role: 'Factor definitions, backtest contract and validation checks; the NAV risk monitor end to end',
+    { id: 'quant-platform', year: '2026', type: 'Internship research', role: 'Factor definitions and backtest contract; the NAV risk monitor end to end',
       question: 'Which trading signals earn their place, and when should an account take risk off?',
-      evidence: '54 commodity futures, five sectors, eight factors tested under one backtest contract; the results and the data stay with the firm. The public demo runs the risk-monitor design on synthetic accounts only.',
+      evidence: 'Eight factors tested on 54 commodity futures under one backtest contract. Results stay with the firm; the public demo uses synthetic accounts.',
+      thumb: 'images/nav-risk-workbench.jpg',
+      evidenceLabel: 'Scope',
       roleShort: 'Internship at Guangzhou Futures, summer 2026. On the factor platform I defined the factors, the backtest contract and the validation checks; the NAV risk monitor is my design end to end.',
       summary: 'Two systems from a summer at Guangzhou Futures: a factor research platform for 54 commodity futures with look-ahead ruled out by construction, and a net-value risk monitor I designed around one measure, the slope of the equity curve, that turns an account’s daily net value into graded de-risking alerts.',
       tools: 'Python, pandas, NumPy, JavaScript',
@@ -126,15 +133,15 @@
       const d = DETAILS[p.id];
       return `<a class="project-row" href="#/${p.id}">
         <span class="idx">${pad2(i + 1)}<small>${esc(p.year)}</small></span>
-        <span>
+        <span class="row-main">
           <h3 class="t2">${esc(d.title)}</h3>
           <p class="question">${esc(p.question || p.summary)}</p>
+          <span class="row-facts">
+            ${p.evidence ? `<span class="row-fact evidence"><span class="meta">${esc(p.evidenceLabel || 'Result')}</span><span>${esc(p.evidence)}</span></span>` : ''}
+            <span class="row-fact"><span class="meta">Role</span><span>${esc(p.role)}</span></span>
+          </span>
         </span>
-        <div class="spec-row compact">
-            <div class="spec-item"><span class="spec-l">Role</span><span class="spec-v">${esc(p.roleShort || p.role)}</span></div>
-            ${p.evidence ? `<div class="spec-item evidence"><span class="spec-l">One result to remember</span><span class="spec-v">${esc(p.evidence)}</span></div>` : ''}
-            ${p.note ? `<div class="spec-item"><span class="spec-l">Access</span><span class="spec-v">Private code and data</span></div>` : ''}
-        </div>
+        ${p.thumb ? `<span class="row-thumb"><img${p.thumbFit ? ` class="${esc(p.thumbFit)}"` : ''} src="${esc(p.thumb)}" alt="" width="320" height="200" loading="lazy"></span>` : ''}
       </a>`;
     }).join('');
   }

@@ -201,16 +201,23 @@ p a:hover, li a:hover, dd a:hover, .link:hover { text-decoration-color: var(--ac
 .project-row .t2 { transition: color 200ms var(--ease); }
 .project-row:hover .t2 { color: var(--accent); }
 .project-row .question { margin-top: 10px; max-width: 32em; color: var(--ink); }
-.project-row .spec-row.compact .spec-v { font-family: var(--sans); font-size: 14px; line-height: 1.5; color: var(--muted); } /* the home row's right column now holds sentences, so it reads as text, not as code values */
-.project-row .spec-item.evidence .spec-v { color: var(--ink); }
-.project-row .spec-row.compact { grid-column: 2; }
+/* v8.12 home rows: one result, one role line and a thumbnail; the full role text lives on the project page */
+.project-row .row-main { display: block; min-width: 0; }
+.project-row .row-facts { display: block; margin-top: 16px; max-width: 36em; }
+.project-row .row-fact { display: grid; grid-template-columns: 56px minmax(0, 1fr); column-gap: 12px; align-items: baseline; font-size: 15px; line-height: 1.5; color: var(--muted); }
+.project-row .row-fact + .row-fact { margin-top: 6px; }
+.project-row .row-fact .meta { line-height: inherit; }
+.project-row .row-fact.evidence > span:last-child { color: var(--ink); }
+.project-row .row-thumb { display: block; grid-column: 2; margin-top: 14px; max-width: 320px; }
+.project-row .row-thumb img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; border: 1px solid var(--line); background: #fff; }
+.project-row .row-thumb img.contain { object-fit: contain; object-position: center; } /* a chart keeps its axes; screenshots crop from the top left */
 @media (min-width: 1024px) {
-  .project-row { grid-template-columns: 64px minmax(0, 1fr) 260px; column-gap: 40px; }
-  .project-row .spec-row.compact { grid-column: 3; grid-row: 1; flex-direction: column; gap: 12px; padding-top: 8px; }
+  .project-row { grid-template-columns: 64px minmax(0, 1fr) 280px; column-gap: 40px; }
+  .project-row .row-thumb { grid-column: 3; grid-row: 1; margin-top: 8px; max-width: none; }
 }
 @media (max-width: 560px) {
   .project-row { grid-template-columns: 1fr; gap: 2px; padding: 24px 0; }
-  .project-row .spec-row.compact { grid-column: 1; }
+  .project-row .row-thumb { grid-column: 1; max-width: none; }
   .project-row .idx small { display: inline; margin-left: 10px; }
 }
 

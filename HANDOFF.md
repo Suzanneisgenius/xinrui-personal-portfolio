@@ -1,4 +1,4 @@
-# HANDOFF — Xinrui Song application site (data-science version, v8.11, 2026-11-24)
+# HANDOFF — Xinrui Song application site (data-science version, v8.12, 2026-11-24)
 
 Read this before changing anything. Static site, no build step, no dependencies. Then read `docs/SKILL-minimal-portfolio-design.md` for the design system behind it.
 
@@ -148,3 +148,5 @@ A project page may carry `story` and `coreFigure` in `DETAILS` (see `docs/VERSIO
 - The home row's "One result to remember" should be the surprise, with its scope.
 - Not yet done for Malaria, SPY/IEF, Poker and the Futures page. Candidates: Malaria `fig3_two_primary_estimates.png` (delivery package, `portfolio/figures/`), SPY's existing data figure, Poker's convergence chart.
 
+## 15. Home rows since v8.12
+Each home row is title, question, one result line, one role line and a thumbnail. Keep the result line at 25 words or fewer with its scope (sample, period) in the sentence, and keep any caveat that exists nowhere else on the site. The long role text belongs on the project page ("My part", from `roleShort`). A new project needs `role`, `evidence` and `thumb`; use `thumbFit: 'contain'` when the thumbnail is a chart.
