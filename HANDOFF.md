@@ -1,4 +1,4 @@
-# HANDOFF — Xinrui Song application site (data-science version, v8.12, 2026-11-24)
+# HANDOFF — Xinrui Song application site (data-science version, v8.13, 2026-11-28)
 
 Read this before changing anything. Static site, no build step, no dependencies. Then read `docs/SKILL-minimal-portfolio-design.md` for the design system behind it.
 
@@ -150,3 +150,6 @@ A project page may carry `story` and `coreFigure` in `DETAILS` (see `docs/VERSIO
 
 ## 15. Home rows since v8.12
 Each home row is title, question, one result line, one role line and a thumbnail. Keep the result line at 25 words or fewer with its scope (sample, period) in the sentence, and keep any caveat that exists nowhere else on the site. The long role text belongs on the project page ("My part", from `roleShort`). A new project needs `role`, `evidence` and `thumb`; use `thumbFit: 'contain'` when the thumbnail is a chart.
+
+## 16. Education and Experience since v8.13
+Home order: Hero, Education, Projects, Experience, About. Both new sections are static HTML in `index.html` (`.cv-list` > `.cv-row`), not rendered from `site.js`. Rules: Experience numbers must already be on the site or be cleared by the owner (firm material stays private); titles and dates follow the resume; coursework lists only courses the owner has confirmed. The About spec sheet no longer repeats degree, coursework or internships. Three facts differ between the site and the resume and wait for the owner (graduation month, one minor or two, PokerStars rank); see the v8.13 entry in `docs/VERSION-HISTORY.md`.

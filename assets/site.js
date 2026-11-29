@@ -296,7 +296,7 @@
 
   /* ---------- scroll-spy for ghost nav + pill ---------- */
   const ghost = $('#ghost');
-  const spyTargets = ['top', 'projects', 'about'];
+  const spyTargets = ['top', 'education', 'projects', 'experience', 'about'];
   function spy() {
     if (vHome.hidden) return;
     const y = window.scrollY + window.innerHeight * 0.35;
@@ -347,9 +347,10 @@
       const tm = location.hash.match(/^#t\/([a-z]+)/);
       if (tm) { window.scrollTo({ top: 0, behavior: 'auto' }); openTab(tm[1]); }
       if (wasDetail && !tm) {
-        const target = location.hash === '#projects' ? $('#projects') : null;
+        /* a header link clicked on a project page lands on its home section; plain "back" restores the old scroll position */
+        const target = /^#(projects|education|experience|about)$/.test(location.hash) ? $(location.hash) : null;
         if (target) target.scrollIntoView({ block: 'start' }); else window.scrollTo({ top: lastHomeScroll, behavior: 'auto' });
-        if (target) { const h = $('#projects-h'); h.tabIndex = -1; h.focus({ preventScroll: true }); } /* "All projects" lands keyboard focus on the list heading */
+        if (target) { const h = $(location.hash + '-h'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } } /* keyboard focus lands on the section heading */
       }
       spy();
     }

@@ -221,6 +221,24 @@ p a:hover, li a:hover, dd a:hover, .link:hover { text-decoration-color: var(--ac
   .project-row .idx small { display: inline; margin-left: 10px; }
 }
 
+/* ---------- education and experience (v8.13): ruled rows, date in the left column. No cards. ---------- */
+.cv-list { margin-top: 28px; border-top: 1px solid var(--line); }
+.cv-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+.cv-row > div { min-width: 0; }
+.cv-row h3 { font-size: 19px; font-weight: 400; line-height: 1.35; }
+.cv-row .org { margin-top: 2px; font-size: 15px; line-height: 1.5; color: var(--muted); }
+.cv-row .sum { margin-top: 12px; max-width: 39em; }
+.cv-row ul { margin-top: 10px; padding-left: 1.2em; list-style: disc; max-width: 42em; font-size: 15px; line-height: 1.5; }
+.cv-row li + li { margin-top: 4px; }
+.cv-row li::marker { color: var(--muted); }
+.courses { margin-top: 14px; max-width: 46em; }
+.courses div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 16px; padding: 4px 0; font-size: 15px; line-height: 1.5; }
+.courses dt { font-family: var(--mono); font-size: 13px; line-height: inherit; color: var(--muted); }
+@media (min-width: 760px) {
+  .cv-row { grid-template-columns: 200px minmax(0, 1fr); gap: 24px; padding: 24px 0; align-items: baseline; }
+  .courses div { grid-template-columns: 220px minmax(0, 1fr); align-items: baseline; }
+}
+
 /* ---------- about: facts list beside the paragraphs ---------- */
 .about .grid { margin-top: 28px; display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 40px; }
 .about .stack > * + * { margin-top: 28px; }
