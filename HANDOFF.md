@@ -2,7 +2,7 @@
 
 ## Start here (handoff of 2026-11-29, written for the next session)
 
-State. Source of truth is this folder, `~/xinrui-site/xinrui-site-v8/site-v3` (not a git repository). The clone that gets pushed is `~/xinrui-site/repo-check/xinrui-personal-portfolio` (remote `Suzanneisgenius/xinrui-personal-portfolio`, GitHub Pages from main). The clone is ahead of `origin/main` by five commits (v8.11 to v8.15); the live site is still v8.10 until the owner pushes.
+State. Source of truth is this folder, `~/xinrui-site/xinrui-site-v8/site-v3` (not a git repository). The clone that gets pushed is `~/xinrui-site/repo-check/xinrui-personal-portfolio` (remote `Suzanneisgenius/xinrui-personal-portfolio`, GitHub Pages from main). The owner pushed v8.11 to v8.15 on 2026-11-29 and the live site was checked to show v8.15; anything committed after d90cfb6 is not yet pushed.
 
 Loop. Edit here; `rsync -a --exclude .git --exclude .DS_Store ./ ~/xinrui-site/repo-check/xinrui-personal-portfolio/`; commit in the clone with `git -c user.name=Suzanneisgenius -c user.email=suszanee@utexas.edu commit` and no `Co-Authored-By` or "Generated with" lines. The owner pushes herself (`cd ~/xinrui-site/repo-check/xinrui-personal-portfolio && git push origin main`) unless she says "直接推". Never sync anything into `~/Xinrui-Portfolio` (the quant site).
 
@@ -16,7 +16,7 @@ Open items, in order of risk:
 3. Coursework. Harvard asks for calculus, linear algebra, differential equations, probability and inference, a programming language and basic CS. The Education block lists eight courses and has no calculus, differential equations or CS course. Add only what the owner names.
 4. About. v8.15 applied the compressed draft although she had said "我要调整" without saying what. If she objects, revert that one commit.
 5. Not done because not approved: hero and navigation simplification; rewriting the four Olist story rows; the four-step story for the other four projects.
-6. Owner-only: push; a public CV at `cv/Xinrui_Song_CV.pdf` (links appear by themselves); repository About text on GitHub.
+6. Owner-only: push of later commits; a public CV at `cv/Xinrui_Song_CV.pdf` (links appear by themselves); repository About text on GitHub.
 
 Verified on 2026-11-29: numbers for SPY/IEF, Malaria and Olist against their sources; all links and local files; six routes at 1280 and 375 wide in both themes. Not verified: keyboard focus landing on a section heading after a header link (the preview pane cannot hold focus), and the Bankroll block in item 1.
 
