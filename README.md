@@ -10,9 +10,10 @@ A personal portfolio of data science and statistics projects for graduate school
 |---|---|---|
 | Promised Delivery Dates on Olist | `/#/olist-delivery-promises` | [Project site](https://suzanneisgenius.github.io/olist-delivery-promises/) |
 | Malaria Prevention & Child Mortality | `/#/health-dashboard` | [Dashboard](https://suzanneisgenius.github.io/xinrui-personal-portfolio/malaria_dashboard_v3_8_4.html) |
-| SPY / IEF Research Atlas | `/#/spy-ief-research-atlas` | [Interactive atlas](https://suzanneisgenius.github.io/xinrui-personal-portfolio/projects/spy-ief/) |
 | Bankroll Risk Lab | `/#/bankroll-risk` | [Research overview](https://suzanneisgenius.github.io/xinrui-personal-portfolio/projects/poker-risk-lab/), [Interactive lab](https://poker-analytics-suite.onrender.com/) |
-| Futures Factor Platform and NAV Risk Monitor | `/#/quant-platform` | [Demo workbench](https://suzanneisgenius.github.io/nav-risk-workbench/) |
+| SPY / IEF Research Atlas | `/#/spy-ief-research-atlas` | [Interactive atlas](https://suzanneisgenius.github.io/xinrui-personal-portfolio/projects/spy-ief/) |
+
+The internship write-up, Futures Factor Platform and NAV Risk Monitor (`/#/quant-platform`), is linked from its Experience entry, with a [demo workbench](https://suzanneisgenius.github.io/nav-risk-workbench/) on synthetic accounts.
 
 ## Maintaining the site
 

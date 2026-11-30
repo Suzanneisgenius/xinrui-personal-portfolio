@@ -231,6 +231,7 @@ p a:hover, li a:hover, dd a:hover, .link:hover { text-decoration-color: var(--ac
 .cv-row ul { margin-top: 10px; padding-left: 1.2em; list-style: disc; max-width: 42em; font-size: 15px; line-height: 1.5; }
 .cv-row li + li { margin-top: 4px; }
 .cv-row li::marker { color: var(--muted); }
+.cv-row .more { margin-top: 12px; font-size: 15px; }
 .courses { margin-top: 14px; max-width: 46em; }
 .courses div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 16px; padding: 4px 0; font-size: 15px; line-height: 1.5; }
 .courses dt { font-family: var(--mono); font-size: 13px; line-height: inherit; color: var(--muted); }

@@ -2,7 +2,7 @@
 
 ## Start here (handoff of 2026-11-29, written for the next session)
 
-State. Source of truth is this folder, `~/xinrui-site/xinrui-site-v8/site-v3` (not a git repository). The clone that gets pushed is `~/xinrui-site/repo-check/xinrui-personal-portfolio` (remote `Suzanneisgenius/xinrui-personal-portfolio`, GitHub Pages from main). The owner pushed v8.11 to v8.15 on 2026-11-29 and the live site was checked to show v8.15; anything committed after d90cfb6 is not yet pushed.
+State. Source of truth is this folder, `~/xinrui-site/xinrui-site-v8/site-v3` (not a git repository). The clone that gets pushed is `~/xinrui-site/repo-check/xinrui-personal-portfolio` (remote `Suzanneisgenius/xinrui-personal-portfolio`, GitHub Pages from main). The owner pushed v8.11 to v8.15 on 2026-11-29 and the live site was checked to show v8.15; anything committed after d90cfb6 is not yet pushed (v8.16 and the handoff note before it).
 
 Loop. Edit here; `rsync -a --exclude .git --exclude .DS_Store ./ ~/xinrui-site/repo-check/xinrui-personal-portfolio/`; commit in the clone with `git -c user.name=Suzanneisgenius -c user.email=suszanee@utexas.edu commit` and no `Co-Authored-By` or "Generated with" lines. The owner pushes herself (`cd ~/xinrui-site/repo-check/xinrui-personal-portfolio && git push origin main`) unless she says "直接推". Never sync anything into `~/Xinrui-Portfolio` (the quant site).
 
@@ -15,7 +15,7 @@ Open items, in order of risk:
 2. Resume against site. The owner confirmed graduation is December 2026 (the resume said Jan 2027, so the resume changes). Still open: one minor or two ("Minor in Statistics and Data Science" on the resume, "Minors: Statistics; Data Science" here), PokerStars rank (resume "Tied 24th", site "tied for 27th"), LinkedIn slug (resume `xinrui-song`, site `xinrui-song-bba659338`), Bozhong "3 to 5 datasets" on the resume.
 3. Coursework. Harvard asks for calculus, linear algebra, differential equations, probability and inference, a programming language and basic CS. The Education block lists eight courses and has no calculus, differential equations or CS course. Add only what the owner names.
 4. About. v8.15 applied the compressed draft although she had said "我要调整" without saying what. If she objects, revert that one commit.
-5. Not done because not approved: hero and navigation simplification; rewriting the four Olist story rows; the four-step story for the other four projects.
+5. Proposals made for Harvard / Yale on 2026-11-29: (1) make the Olist code authorship explicit (AUTHORSHIP.md: she implemented the scoring code, tests and simulations), (2) course numbers and fall 2026 courses in Education, (3) add the SAMMPRIS stent and stroke project from the resume (R, two-proportion test, Cox model). Items 4 and 5 of that list were approved and done as v8.16. Items 1 to 3 wait: 2 and 3 need facts from the owner. Not approved earlier: hero and navigation simplification; rewriting the four Olist story rows; the four-step story for the other projects.
 6. Owner-only: push of later commits; a public CV at `cv/Xinrui_Song_CV.pdf` (links appear by themselves); repository About text on GitHub.
 
 Verified on 2026-11-29: numbers for SPY/IEF, Malaria and Olist against their sources; all links and local files; six routes at 1280 and 375 wide in both themes. Not verified: keyboard focus landing on a section heading after a header link (the preview pane cannot hold focus), and the Bankroll block in item 1.
@@ -181,3 +181,6 @@ Each home row is title, question, one result line, one role line and a thumbnail
 
 ## 16. Education and Experience since v8.13
 Home order: Hero, Education, Projects, Experience, About. Both new sections are static HTML in `index.html` (`.cv-list` > `.cv-row`), not rendered from `site.js`. Rules: Experience numbers must already be on the site or be cleared by the owner (firm material stays private); titles and dates follow the resume; coursework lists only courses the owner has confirmed. The About spec sheet no longer repeats degree, coursework or internships. Three facts differ between the site and the resume and wait for the owner (graduation month, one minor or two, PokerStars rank); see the v8.13 entry in `docs/VERSION-HISTORY.md`.
+
+## 17. Home list since v8.16
+Four listed projects: Olist, Malaria, Bankroll Risk Lab, SPY / IEF. The internship page (`quant-platform`) carries `unlisted: true` and is reached from the first Experience row. A new project page that should not be in the list gets the same flag; everything that numbers or cycles projects uses `LISTED`.

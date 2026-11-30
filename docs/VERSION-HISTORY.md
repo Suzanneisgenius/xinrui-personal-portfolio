@@ -169,3 +169,10 @@ Accessibility and polish: every text use of `--faint` (1.84:1 on the page, 2.20:
 
 ## v8.15 (2026-11-29) — About cut from 510 to 285 words
 - Four paragraphs: who and goal; why statistics and data science (and why not financial engineering); what the projects test; one line on interests. The internship paragraph moved to Experience in v8.13; the "if you are reading this for an application" paragraph and the DECA sentence are gone. The owner had asked to adjust the draft and had not yet said how, so this is its own commit: `git revert` it to get the v8.10 text back.
+
+## v8.16 (2026-11-29) — four projects on the home page; the internship page moves under Experience
+- Home order is now Olist, Malaria, Bankroll Risk Lab, SPY / IEF, so the two statistics projects lead and the finance study comes last. Reason: statistics and data science readers (Harvard SM in Data Science, Yale S&DS); before, three of five listed projects were finance or poker.
+- The Futures Factor Platform and NAV Risk Monitor page stays at `/#/quant-platform` but leaves the project list: its results belong to the firm, and the same internship is already the first Experience row. That row now ends with a link, "How the two systems work".
+- New `PROJECTS` field `unlisted: true`: the page is left out of the home list, the 01/04 numbering, the side arrows and the pager. Its crumbs read "Internship" and "Back to Experience", and the header marks Experience as current. `LISTED` in `site.js` is the filtered list.
+- No copy or number changed.
+- Checked at 1280 and 375 wide: four rows numbered 01 to 04, pager and arrows cycle through the four, the internship page has no pager, "Back to Experience" lands on the section, no horizontal overflow, no console errors.

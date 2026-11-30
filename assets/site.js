@@ -2,7 +2,9 @@
 (function () {
   'use strict';
 
-  /* ---------- project order shown on the home page ---------- */
+  /* ---------- project order shown on the home page ----------
+     `unlisted: true` keeps a page out of the home list, the numbering and the pager; it is reached
+     from elsewhere (the internship page, from its Experience row). */
   const PROJECTS = [
     { id: 'olist-delivery-promises', year: '2026', type: 'Independent research', role: 'Research question, quantile derivation, pre-registered design, evaluation',
       question: 'How many days should an online shop promise for delivery, and does a better forecast let it promise fewer?',
@@ -19,13 +21,6 @@
       roleShort: 'Three-person course project in 2025: I wrote the introduction and the narrative and built the world map. For the 2026 reanalysis I wrote the specifications and the review notes.',
       summary: 'Who uses insecticide-treated nets, what country-level mortality data can and cannot show, and whether net use improves prediction. 63 countries, 159 DHS surveys.',
       tools: 'Python, statsmodels, scikit-learn' },
-    { id: 'spy-ief-research-atlas', year: '2024–26', type: 'Course study, extended', role: 'Co-author of the 2024 study; research questions and review for the extension',
-      question: 'When stocks fall hardest, do government bonds still cushion the fall?',
-      evidence: 'On SPY’s worst 5% of days, the bond fund IEF rose on 236 of 304 over 2002–2026, and on 10 of 25 in 2022–23. Historical returns, not a forecast.',
-      thumb: 'images/spy-ief-atlas.jpg',
-      roleShort: 'Co-authored the 2024 course study with Zun Cao: the analysis, the written findings and the original seven-tab Dash app. For the 2026 extension I set the research questions and reviewed the implementation, with AI coding assistance.',
-      summary: 'When does stock–bond diversification weaken? 6,082 aligned SPY/IEF daily returns, rolling correlations with uncertainty, and a seven-page interactive atlas.',
-      tools: 'Python, JavaScript, Plotly' },
     { id: 'bankroll-risk', year: '2025–26', type: 'Independent study', role: 'Numerical validation, uncertainty propagation, Python/web comparison',
       question: 'How far can you trust a risk number that comes out of a simulation?',
       evidence: 'Checking for ruin between checkpoints raised the estimated risk on all 40 seeds, to 7.12% on average against the exact 7.17%.',
@@ -33,7 +28,14 @@
       roleShort: 'Independent study with AI-assisted coding. I own the numerical validation, the uncertainty propagation and the comparison between the Python research engine and the web app.',
       summary: 'How far a headline ruin probability moves once barrier resolution, Monte Carlo error, parameter uncertainty and model misspecification are each stress-tested.',
       tools: 'Python, NumPy, SciPy, Node' },
-    { id: 'quant-platform', year: '2026', type: 'Internship research', role: 'Factor definitions and backtest contract; the NAV risk monitor end to end',
+    { id: 'spy-ief-research-atlas', year: '2024–26', type: 'Course study, extended', role: 'Co-author of the 2024 study; research questions and review for the extension',
+      question: 'When stocks fall hardest, do government bonds still cushion the fall?',
+      evidence: 'On SPY’s worst 5% of days, the bond fund IEF rose on 236 of 304 over 2002–2026, and on 10 of 25 in 2022–23. Historical returns, not a forecast.',
+      thumb: 'images/spy-ief-atlas.jpg',
+      roleShort: 'Co-authored the 2024 course study with Zun Cao: the analysis, the written findings and the original seven-tab Dash app. For the 2026 extension I set the research questions and reviewed the implementation, with AI coding assistance.',
+      summary: 'When does stock–bond diversification weaken? 6,082 aligned SPY/IEF daily returns, rolling correlations with uncertainty, and a seven-page interactive atlas.',
+      tools: 'Python, JavaScript, Plotly' },
+    { id: 'quant-platform', unlisted: true, year: '2026', type: 'Internship research', role: 'Factor definitions and backtest contract; the NAV risk monitor end to end',
       question: 'Which trading signals earn their place, and when should an account take risk off?',
       evidence: 'Eight factors tested on 54 commodity futures under one backtest contract. Results stay with the firm; the public demo uses synthetic accounts.',
       thumb: 'images/nav-risk-workbench.jpg',
@@ -43,6 +45,8 @@
       tools: 'Python, pandas, NumPy, JavaScript',
       note: 'Internship work. No firm data appears here; the firm’s code, account series and core algorithms stay private. The demo workbench is a separate build on synthetic accounts.' },
   ];
+
+  const LISTED = PROJECTS.filter(p => !p.unlisted);
 
   const CONTRIBUTION = {
     'bankroll-risk': 'I tested how far the simulated risk estimates can be trusted. After an engine update, the same settings and seed gave a lower risk, 6.35% where it had been 7.85%. Two things had changed at once, the random numbers and how ruin is monitored, so I switched each on separately. New random numbers alone moved the estimate to 6.00%; the Brownian-bridge correction then raised it by 0.35 points to 6.35%. Over 40 seeds the correction raised risk on every seed, by 0.355 points on average, and brought the mean to 7.12% against the exact 7.17%. The drop was sampling, and the correction works. The rest of my work here follows the same method: I measured how 100-hand checkpoints miss boundary crossings, compared the estimates with an analytical finite-horizon first-passage benchmark, propagated uncertainty in the estimated win rate, ran Markov-chain absorption checks, and compared the Python research engine with the web implementation.',
@@ -135,7 +139,7 @@
   /* ---------- home list ---------- */
   function renderHome() {
     const list = $('#project-list'); if (!list) return;
-    list.innerHTML = PROJECTS.map((p, i) => {
+    list.innerHTML = LISTED.map((p, i) => {
       const d = DETAILS[p.id];
       return `<a class="project-row" href="#/${p.id}">
         <span class="idx">${pad2(i + 1)}<small>${esc(p.year)}</small></span>
@@ -242,21 +246,23 @@
 
   function renderDetail(id) {
     const d = DETAILS[id]; if (!d) return false;
-    const idx = PROJECTS.findIndex(p => p.id === id);
-    const p = PROJECTS[idx];
-    const pi = (idx - 1 + PROJECTS.length) % PROJECTS.length, ni = (idx + 1) % PROJECTS.length;
-    const prev = PROJECTS[pi], next = PROJECTS[ni];
+    const p = PROJECTS.find(x => x.id === id);
+    const unlisted = !!p.unlisted, n = LISTED.length, idx = LISTED.indexOf(p);
+    const pi = unlisted ? -1 : (idx - 1 + n) % n, ni = unlisted ? -1 : (idx + 1) % n;
+    const prev = LISTED[pi], next = LISTED[ni];
     const contribution = d.contribution || CONTRIBUTION[id];
     const sections = (d.sections || []).filter(s => !/my contribution/i.test(s[0]));
     const heads = sections.map(s => { const text = sentence(s[0]); return { text, slug: text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') }; });
 
     $('#detail-root').innerHTML = `
       <article class="detail">
-        <a class="side-arrow prev" href="#/${prev.id}" aria-label="Previous: ${esc(DETAILS[prev.id].title)}">${chev('prev')}<span>${pad2(pi + 1)}</span></a>
-        <a class="side-arrow next" href="#/${next.id}" aria-label="Next: ${esc(DETAILS[next.id].title)}">${chev('next')}<span>${pad2(ni + 1)}</span></a>
+        ${unlisted ? '' : `<a class="side-arrow prev" href="#/${prev.id}" aria-label="Previous: ${esc(DETAILS[prev.id].title)}">${chev('prev')}<span>${pad2(pi + 1)}</span></a>
+        <a class="side-arrow next" href="#/${next.id}" aria-label="Next: ${esc(DETAILS[next.id].title)}">${chev('next')}<span>${pad2(ni + 1)}</span></a>`}
         <div class="wrap">
           <header>
-            <div class="crumbs"><span class="mono">${pad2(idx + 1)} / ${pad2(PROJECTS.length)}</span><a class="back" href="#projects">All projects</a></div>
+            <div class="crumbs">${unlisted
+              ? `<span class="mono">Internship</span><a class="back" href="#experience">Back to Experience</a>`
+              : `<span class="mono">${pad2(idx + 1)} / ${pad2(n)}</span><a class="back" href="#projects">All projects</a>`}</div>
             <h1 class="t1" tabindex="-1">${esc(d.title)}</h1>
             ${d.subtitle ? `<p class="subtitle">${esc(d.subtitle)}</p>` : ''}
           </header>
@@ -289,10 +295,10 @@
                 ${(!heads.some(h => /^validation/i.test(h.text)) ? validation(d) : '')}
                 ${(!heads.some(h => /method/i.test(h.text)) ? strands(d) : '')}
               </div>
-              <nav class="pager" aria-label="Other projects">
+              ${unlisted ? '' : `<nav class="pager" aria-label="Other projects">
                 <a href="#/${prev.id}"><span class="mono">${pad2(pi + 1)}</span>${esc(DETAILS[prev.id].title)}</a>
                 <a class="next" href="#/${next.id}"><span class="mono">${pad2(ni + 1)}</span>${esc(DETAILS[next.id].title)}</a>
-              </nav>
+              </nav>`}
             </div>
           </div>
         </div>
@@ -337,7 +343,7 @@
         vHome.hidden = true; vDetail.hidden = false; ghost.hidden = true;
         document.body.classList.add('on-detail');
         $$('.pill a').forEach(a => a.removeAttribute('aria-current'));
-        $('#nav-projects').setAttribute('aria-current', 'true');
+        $(PROJECTS.find(x => x.id === m[1]).unlisted ? '#nav-experience' : '#nav-projects').setAttribute('aria-current', 'true');
       }
       const sec = m[2] && document.getElementById('sec-' + m[2]);
       /* a direct link to a section lands on it instantly, after the browser's own fragment scroll */
