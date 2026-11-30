@@ -51,13 +51,19 @@
   };
 
   /* Each project's entry points. `dashboard` is a page served by this site; `second` is a
-     companion page; `offline` is a downloadable file; `app` is an external live app and is
-     rendered only once it holds a real URL. */
+     companion page; `offline` is a downloadable file; `docs` is a list of [href, label] pairs
+     for reports, notes and code; `app` is an external live app and is rendered only once it
+     holds a real URL. */
   const LINKS = {
     'bankroll-risk': { dashboard: 'projects/poker-risk-lab/', dashboardLabel: 'Research overview', second: 'projects/poker-risk-lab/case-study/', secondLabel: 'Case study',
+      docs: [['https://github.com/Suzanneisgenius/poker-risk-lab', 'Code']],
       app: 'https://poker-analytics-suite.onrender.com/', appLabel: 'Interactive lab', hint: 'Runs on Render\'s free plan; after a quiet spell the first visit takes about a minute to start.' },
-    'olist-delivery-promises': { dashboard: 'https://suzanneisgenius.github.io/olist-delivery-promises/', dashboardLabel: 'Project site' },
-    'quant-platform': { dashboard: 'https://suzanneisgenius.github.io/nav-risk-workbench/', dashboardLabel: 'Demo workbench' },
+    'olist-delivery-promises': { dashboard: 'https://suzanneisgenius.github.io/olist-delivery-promises/', dashboardLabel: 'Project site',
+      docs: [['https://github.com/Suzanneisgenius/olist-delivery-promises/blob/main/documents/current/E1_main_report.pdf', 'Main report (PDF)'],
+             ['https://github.com/Suzanneisgenius/olist-delivery-promises/blob/main/documents/current/E1_math_note_en.pdf', 'Math note (PDF)'],
+             ['https://github.com/Suzanneisgenius/olist-delivery-promises', 'Code']] },
+    'quant-platform': { dashboard: 'https://suzanneisgenius.github.io/nav-risk-workbench/', dashboardLabel: 'Demo workbench',
+      docs: [['https://github.com/Suzanneisgenius/nav-risk-workbench', 'Demo code']] },
     'health-dashboard': { dashboard: 'malaria_dashboard_v3_8_4.html', dashboardLabel: 'Dashboard' },
     'spy-ief-research-atlas': { dashboard: 'projects/spy-ief/', dashboardLabel: 'Interactive atlas', offline: 'projects/spy-ief/offline.html', offlineLabel: 'Offline atlas' },
   };
@@ -163,6 +169,7 @@
       let v = `<a class="ext" href="${esc(L.dashboard)}" target="_blank" rel="noopener">${esc(L.dashboardLabel)}</a>`;
       if (L.second) v += sep + `<a class="ext" href="${esc(L.second)}" target="_blank" rel="noopener">${esc(L.secondLabel)}</a>`;
       if (L.offline) v += sep + `<a href="${esc(L.offline)}" download>${esc(L.offlineLabel)}</a>`;
+      (L.docs || []).forEach(([href, label]) => { v += sep + `<a class="ext" href="${esc(href)}" target="_blank" rel="noopener">${esc(label)}</a>`; }); /* reports, notes, code: [[href, label], ...] */
       if (L.app && /^https?:\/\//.test(L.app)) {
         v += sep + `<a class="ext" href="${esc(L.app)}" target="_blank" rel="noopener">${esc(L.appLabel)}</a>`;
         if (L.hint) { notes.push(L.hint); v += `<sup>${notes.length}</sup>`; }
@@ -290,7 +297,7 @@
           </div>
         </div>
       </article>`;
-    document.title = d.title + ' — Xinrui Song';
+    document.title = d.title + ' | Xinrui Song';
     return true;
   }
 

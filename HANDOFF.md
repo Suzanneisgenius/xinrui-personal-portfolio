@@ -1,4 +1,31 @@
-# HANDOFF — Xinrui Song application site (data-science version, v8.13, 2026-11-28)
+# HANDOFF — Xinrui Song application site (data-science version, v8.15, 2026-11-29)
+
+## Start here (handoff of 2026-11-29, written for the next session)
+
+State. Source of truth is this folder, `~/xinrui-site/xinrui-site-v8/site-v3` (not a git repository). The clone that gets pushed is `~/xinrui-site/repo-check/xinrui-personal-portfolio` (remote `Suzanneisgenius/xinrui-personal-portfolio`, GitHub Pages from main). The clone is ahead of `origin/main` by five commits (v8.11 to v8.15); the live site is still v8.10 until the owner pushes.
+
+Loop. Edit here; `rsync -a --exclude .git --exclude .DS_Store ./ ~/xinrui-site/repo-check/xinrui-personal-portfolio/`; commit in the clone with `git -c user.name=Suzanneisgenius -c user.email=suszanee@utexas.edu commit` and no `Co-Authored-By` or "Generated with" lines. The owner pushes herself (`cd ~/xinrui-site/repo-check/xinrui-personal-portfolio && git push origin main`) unless she says "直接推". Never sync anything into `~/Xinrui-Portfolio` (the quant site).
+
+How she works. She writes in Chinese and wants replies in Chinese; site copy is English. Proposals are listed first and she approves by number ("我先审批才能修改"); defect fixes found in an audit may be applied and reported. Never invent a number; keep scope and caveats; firm material stays private; her email is private.
+
+Why now. Harvard SM in Data Science and Yale S&DS master's applications are due 2026-12-01. Neither has a website field; readers arrive from the CV. That is why Education (with GPA) sits right under the hero.
+
+Open items, in order of risk:
+1. Bankroll page, unverified older block. The metric tiles, strand 03, the validation table and the Findings paragraph quote a scenario the project's published pages no longer state ("2.0M paths" with a [6.6%, 7.7%] interval is inconsistent as written). Details and the list of figures: `docs/VERSION-HISTORY.md`, v8.14. Sources: `projects/poker-risk-lab/case-study/index.html` here, and `~/poker-analytics-private` (CHANGELOG.md, `tests/`, `checks/`). Ask the owner before replacing the block.
+2. Resume against site. The owner confirmed graduation is December 2026 (the resume said Jan 2027, so the resume changes). Still open: one minor or two ("Minor in Statistics and Data Science" on the resume, "Minors: Statistics; Data Science" here), PokerStars rank (resume "Tied 24th", site "tied for 27th"), LinkedIn slug (resume `xinrui-song`, site `xinrui-song-bba659338`), Bozhong "3 to 5 datasets" on the resume.
+3. Coursework. Harvard asks for calculus, linear algebra, differential equations, probability and inference, a programming language and basic CS. The Education block lists eight courses and has no calculus, differential equations or CS course. Add only what the owner names.
+4. About. v8.15 applied the compressed draft although she had said "我要调整" without saying what. If she objects, revert that one commit.
+5. Not done because not approved: hero and navigation simplification; rewriting the four Olist story rows; the four-step story for the other four projects.
+6. Owner-only: push; a public CV at `cv/Xinrui_Song_CV.pdf` (links appear by themselves); repository About text on GitHub.
+
+Verified on 2026-11-29: numbers for SPY/IEF, Malaria and Olist against their sources; all links and local files; six routes at 1280 and 375 wide in both themes. Not verified: keyboard focus landing on a section heading after a header link (the preview pane cannot hold focus), and the Bankroll block in item 1.
+
+Tools that helped. Local server: `python3 -I -m http.server 8010 --directory <this folder> --bind 127.0.0.1`. After editing `assets/*`, refetch with `cache: 'reload'` before reloading. `node --check assets/site.js assets/details.js`. The Olist repository clone for number checks is `~/xinrui-site/repo-check/olist-delivery-promises`.
+
+Everything below this line is the older handoff text, kept for the design rules and history; where it disagrees with this section, this section wins.
+
+---
+
 
 Read this before changing anything. Static site, no build step, no dependencies. Then read `docs/SKILL-minimal-portfolio-design.md` for the design system behind it.
 
@@ -18,7 +45,7 @@ Everything a reader can click now works from this folder alone:
 - Favicon, Apple touch icon and an OG image are in place. The r7 renderer bugs (dead fields, middle-dot strings, SPY key numbers hidden, figure column overflowing at 960–1120px) are fixed.
 - Verified locally on 2026-11-01 at `http://127.0.0.1:8010`: every "Open" target returns 200, the Poker page shows "Research overview / Case study / Interactive lab ↗" with one footnote about Render wake-up, no console errors. The Render service answered `/api/health` with `{"ok":true, "commit":"3fcb028…"}`; a cold start took about 21 s.
 
-Not done, and only the owner can do it: §5 below. Nothing in this folder is a git repository.
+Not done, and only the owner can do it: §5 below. This folder is not a git repository; the clone that gets pushed is `~/xinrui-site/repo-check/xinrui-personal-portfolio` (see "Start here" at the top).
 
 Run locally: `python3 -m http.server 8000` from this folder, open `http://127.0.0.1:8000/`.
 
@@ -42,7 +69,8 @@ A personal site for graduate applications. Readers are admissions committees and
 | `projects/spy-ief/` | SPY/IEF atlas, delivery revision labels-2026-10-08 (2026-11-02): `index.html`, `offline.html` (download), `assets/` (9.9 MB). Online page loads Plotly from CDN | No. Replace the whole folder from a new delivery, then re-sync the SPY entry in `details.js` |
 | `projects/poker-risk-lab/` | The poker-risk-lab repo's own static publication artifact, copied unchanged from its `outputs/github-pages/`: redirect `index.html` → `dashboard/`, `dashboard/index.html` (saved results, Chart.js inlined), `case-study/index.html`, `case-study/validation.html`, two licence files | No. Rebuild in that repo (`npm run build:pages`) and recopy; never copy anything else from it |
 | `docs/SKILL-minimal-portfolio-design.md` | The design system as a reusable skill | Read first |
-| `README.md` | Version history v3 → v8.2 | Append |
+| `README.md` | Short public readme: live link, project table, pointers | Keep short |
+| `docs/VERSION-HISTORY.md` | Version history, v4 to the current release | Append one entry per change |
 
 `LINKS` in `site.js`, one object per project id: `dashboard` (page served by this site) + `dashboardLabel`; optional `second` (companion page), `offline` (downloadable file, rendered with `download`), `app` (external live app, rendered with ↗ only when it holds an `http(s)` URL) and `hint` (becomes the footnote attached to `app`). Projects without `dashboard` get no "Open" row. Key numbers from `details.js` render only when `d.metrics` exists and `d.actions` is unset.
 
@@ -65,11 +93,11 @@ Layout. Hero is centred. Everything below sits in a 680px column offset from the
 
 Header (from 02). Fixed, three parts: brand pill left, centred pill nav (Projects / About / Contact, real anchors, current section highlighted), dark "Email me" pill right with the theme toggle inside. Pill nav hides under 760px.
 
-Ghost nav (from 01). Fixed right-edge list of section names in `--faint`, current in `--ink`, desktop ≥1100px only, home view only.
+Ghost nav (from 01). Fixed right-edge list of section names in `--muted` (was `--faint` until v8.14), current in `--ink`, desktop ≥1100px only, home view only.
 
 Hero (from 03). Portrait → name → two lines → one row of links. About / Education / Contact open the terminal under the row and type their content (4 ms per character, newline pause 24 ms, other links disabled while typing, switching cancels the run). Content lives in three `<template>` blocks in `index.html`; the script types the plain text then swaps in the HTML so links work. Static under `prefers-reduced-motion`.
 
-Spec sheet (the one fact component, site-wide). `.spec` > `.spec-row` > `.spec-item` (`.spec-l` label 11px mono faint, `.spec-v` value 14px mono ink; `.num` values 20px sans light). Ruled by 1px lines above and below. Used in: project page (Project / Tools / Open, then key numbers; notes become numbered footnotes in `.spec-notes`), home rows (`.spec-row.compact`: Project / Tools / Access), About (Degree / Graduation / Minors / Certificate / Applying to).
+Spec sheet (the one fact component, site-wide). `.spec` > `.spec-row` > `.spec-item` (`.spec-l` label 12px mono muted since v8.14, `.spec-v` value 14px mono ink; `.num` values 20px sans light). Ruled by 1px lines above and below. Used in: project page (Project / Tools / Open, then key numbers; notes become numbered footnotes in `.spec-notes`), home rows (`.spec-row.compact`: Project / Tools / Access), About (Degree / Graduation / Minors / Certificate / Applying to).
 
 Project page order (01 template + 04 sections). Crumbs `03 / 04` + All projects → title → subtitle → exhibit (real figure if the project has one) → spec sheet → research question in `.t2` → "My part" at body size → summary in muted → the six sections from `details.js` (Poker: four error strands after Methodology, cross-validation table after Validation) → pager. Fixed side arrows with neighbour numbers on desktop.
 
