@@ -176,3 +176,7 @@ Accessibility and polish: every text use of `--faint` (1.84:1 on the page, 2.20:
 - New `PROJECTS` field `unlisted: true`: the page is left out of the home list, the 01/04 numbering, the side arrows and the pager. Its crumbs read "Internship" and "Back to Experience", and the header marks Experience as current. `LISTED` in `site.js` is the filtered list.
 - No copy or number changed.
 - Checked at 1280 and 375 wide: four rows numbered 01 to 04, pager and arrows cycle through the four, the internship page has no pager, "Back to Experience" lands on the section, no horizontal overflow, no console errors.
+
+## v8.17 (2026-12-01) — public site separated from the source repository
+- Live address becomes `https://suzanneisgenius.github.io/` (user site repository `Suzanneisgenius.github.io`). `og:url`, the canonical link and `og:image` point there.
+- `tools/build-public.sh` copies an allowlist (index.html, assets, images, projects, the malaria dashboard, .nojekyll, a CV PDF if present) into the public folder; notes and history stay in the private repository.
