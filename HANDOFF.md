@@ -2,8 +2,6 @@
 
 ## Start here (handoff of 2026-11-29, written for the next session)
 
-Since 2026-12-01 (Harvard portfolio "Upload Link" field): the public site moves to `https://suzanneisgenius.github.io/`, served from a separate public repository `Suzanneisgenius/Suzanneisgenius.github.io` that holds only the files the site serves (local folder `~/xinrui-site/deploy/Suzanneisgenius.github.io`, commits under GitHub's no-reply email `180459943+Suzanneisgenius@users.noreply.github.com`, no history of edits). `xinrui-personal-portfolio` becomes the private source repository (notes, version history, this handoff); once private, its old Pages address stops working. To publish a change: edit here, `sh tools/build-public.sh`, then commit and push in the public folder. Never copy HANDOFF.md, docs/ or tools/ there.
-
 State. Source of truth is this folder, `~/xinrui-site/xinrui-site-v8/site-v3` (not a git repository). The clone that gets pushed is `~/xinrui-site/repo-check/xinrui-personal-portfolio` (remote `Suzanneisgenius/xinrui-personal-portfolio`, GitHub Pages from main). The owner pushed v8.11 to v8.15 on 2026-11-29 and the live site was checked to show v8.15; anything committed after d90cfb6 is not yet pushed (v8.16 and the handoff note before it).
 
 Loop. Edit here; `rsync -a --exclude .git --exclude .DS_Store ./ ~/xinrui-site/repo-check/xinrui-personal-portfolio/`; commit in the clone with `git -c user.name=Suzanneisgenius -c user.email=suszanee@utexas.edu commit` and no `Co-Authored-By` or "Generated with" lines. The owner pushes herself (`cd ~/xinrui-site/repo-check/xinrui-personal-portfolio && git push origin main`) unless she says "直接推". Never sync anything into `~/Xinrui-Portfolio` (the quant site).
